@@ -1,3 +1,4 @@
+import os
 import chromadb
 import pymysql
 import pymysql.cursors
@@ -106,10 +107,10 @@ class QuestionCluster:
 class Database:
     def __init__(self, database_name: str = "rag_database"):
         self.connection = pymysql.connect(
-            host="140.116.245.154",
-            port=3306,
-            user="root",
-            password="wmmks65802",
+            host=os.getenv("DB_HOST", "localhost"),
+            port=int(os.getenv("DB_PORT", "3306")),
+            user=os.getenv("DB_USER", "root"),
+            password=os.environ["MYSQL_ROOT_PASSWORD"],
             database=database_name,
             charset="utf8"
         )
