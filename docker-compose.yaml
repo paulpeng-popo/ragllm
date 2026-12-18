@@ -4,7 +4,7 @@ networks:
 
 services:
   chromadb:
-    image: chromadb/chroma:latest
+    image: chromadb/chroma:0.5.7
     container_name: vector_database
     volumes:
       - ./chromadb:/chroma/chroma
@@ -22,9 +22,9 @@ services:
     image: mysql:lts
     container_name: mysql_database
     environment:
-      MYSQL_ROOT_PASSWORD: REMOVED_PASSWORD
-      MYSQL_USER: mi2s
-      MYSQL_PASSWORD: REMOVED_PASSWORD
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_USER: ${MYSQL_USER:-mi2s}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
     restart: always
     ports:
       - 3306:3306
@@ -37,7 +37,7 @@ services:
       PMA_HOST: database
       PMA_PORT: 3306
       PMA_USER: root
-      PMA_PASSWORD: REMOVED_PASSWORD
+      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
       - 8505:80
     networks:
@@ -52,6 +52,10 @@ services:
       - 8501:8501
     volumes:
       - ./:/app
+    environment:
+      - DB_HOST=database
+      - CHROMA_HOST=chromadb
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
     networks:
       - net
     restart: always
@@ -82,7 +86,7 @@ services:
       - NEO4J_server_memory_heap_initial__size=4G
       - NEO4J_server_memory_heap_max__size=4G
       - NEO4J_server_memory_pagecache_size=4G
-      - NEO4J_AUTH=neo4j/REMOVED_PASSWORD
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
     restart: always
     networks:
       - net

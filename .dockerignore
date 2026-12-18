@@ -5,3 +5,4 @@ selenium_loader/
 chromadb/
 graphData/
 data/
+.env

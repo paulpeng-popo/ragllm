@@ -1,3 +1,4 @@
+import os
 import chromadb
 
 from pathlib import Path
@@ -37,8 +38,15 @@ def split_documents(documents, mode="chinese"):
     return docs
 
 
+def get_chroma_client():
+    return chromadb.HttpClient(
+        host=os.getenv("CHROMA_HOST", "localhost"),
+        port=int(os.getenv("CHROMA_PORT", "8000")),
+    )
+
+
 def list_collections(mode="name"):
-    chroma_client = chromadb.HttpClient()
+    chroma_client = get_chroma_client()
     collections = chroma_client.list_collections()
     name_hashes = [c.name for c in collections]
     collection_names = CollectionNames()
@@ -54,7 +62,7 @@ def list_collections(mode="name"):
     
 
 def get_collection(collection_name: str):
-    chroma_client = chromadb.HttpClient()
+    chroma_client = get_chroma_client()
     collection_names = CollectionNames()
     hash_name = collection_names.get_hash_by_name(collection_name)
     vectorstore = Chroma(
@@ -76,7 +84,7 @@ def create_collection(
     documents: List[Document],
     document_mode="chinese",
 ):
-    chroma_client = chromadb.HttpClient()
+    chroma_client = get_chroma_client()
     hash_str = md5(collection_name.encode()).hexdigest()
     collection_names = CollectionNames()
     collection_names.insert_collection_name(hash_str, collection_name)
@@ -122,7 +130,7 @@ def search_collection(
     collection_name: str,
     query: str,
 ):
-    chroma_client = chromadb.HttpClient()
+    chroma_client = get_chroma_client()
     collection_names = CollectionNames()
     hash_name = collection_names.get_hash_by_name(collection_name)
     vectorstore = Chroma(
@@ -143,7 +151,7 @@ def search_collection(
 
 def delete_collection(hash_name: str):
     try:
-        chroma_client = chromadb.HttpClient()
+        chroma_client = get_chroma_client()
         chroma_client.delete_collection(hash_name)
     except Exception as e:
         print(e)
