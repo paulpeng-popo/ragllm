@@ -4,17 +4,16 @@ networks:
 
 services:
   chromadb:
-    image: chromadb/chroma:0.5.7
+    image: chromadb/chroma:1.5.9
     container_name: vector_database
     volumes:
-      - ./chromadb:/chroma/chroma
+      - ./chromadb:/data
     environment:
       - ALLOW_RESET=TRUE
       - IS_PERSISTENT=TRUE
-      - PERSIST_DIRECTORY=/chroma/chroma
       - ANONYMIZED_TELEMETRY=${ANONYMIZED_TELEMETRY:-TRUE}
     ports:
-      - 8000:8000
+      - "127.0.0.1:8000:8000"
     networks:
       - net
     restart: always
@@ -27,7 +26,7 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
     restart: always
     ports:
-      - 3306:3306
+      - "127.0.0.1:3306:3306"
     networks:
       - net
   phpmyadmin:
@@ -39,7 +38,7 @@ services:
       PMA_USER: root
       PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
-      - 8505:80
+      - "127.0.0.1:8505:80"
     networks:
       - net
     restart: always
@@ -67,8 +66,8 @@ services:
     image: neo4j:5.8.0-enterprise
     container_name: graph_rag
     ports:
-      - "7474:7474"
-      - "7687:7687"
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
     volumes:
       - ./graphData/data:/data
       - ./graphData/logs:/logs

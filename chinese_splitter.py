@@ -1,7 +1,7 @@
 import re
 
 from typing import Any, List, Optional, Union, Literal
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 def _split_text_with_regex_from_end(

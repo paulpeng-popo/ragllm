@@ -9,7 +9,7 @@ from databaseAPI import CollectionNames, DocumentIDs
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from chinese_splitter import ChineseRecursiveTextSplitter
 
 

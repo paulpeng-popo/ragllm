@@ -11,7 +11,7 @@ from tools.web_retriever import search_pubmed
 
 from typing import List
 from typing_extensions import TypedDict
-from langchain.schema import Document
+from langchain_core.documents import Document
 from langgraph.graph import END, StateGraph
 
 
