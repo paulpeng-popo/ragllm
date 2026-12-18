@@ -1,4 +1,4 @@
-from langchain_community.chat_models import ChatOllama
+from langchain_ollama import ChatOllama
 
 
 def define_llm(mode="qwen2:7b", temperature=0):

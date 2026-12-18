@@ -32,7 +32,7 @@
 3. 或是只用 Docker 跑資料庫，在本機跑介面：
 
    ```bash
-   python3.10 -m venv .venv
+   python3.11 -m venv .venv
    .venv/bin/pip install -r requirements.txt
    docker compose up -d chromadb database
    bash start.sh
@@ -50,4 +50,6 @@
 | `DB_HOST` / `DB_PORT` | MySQL 位址 | `localhost` / `3306` |
 | `CHROMA_HOST` / `CHROMA_PORT` | ChromaDB 位址 | `localhost` / `8000` |
 
-`chromadb/chroma` 的映像檔固定在 0.5.7，和 `requirements.txt` 的 `chromadb` 版本對齊，避免新版伺服器和舊版用戶端不相容。
+`chromadb/chroma` 的映像檔固定在 1.5.9，和 `requirements.txt` 的 `chromadb` 版本對齊，避免新版伺服器和舊版用戶端不相容。
+
+資料庫類服務（ChromaDB、MySQL、phpMyAdmin、Neo4j）的連接埠只開在本機 `127.0.0.1`，其他機器連不到；介面的 8501 仍對外開放。需要 Python 3.11 以上。

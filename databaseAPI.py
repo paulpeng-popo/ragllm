@@ -24,6 +24,8 @@ class QuestionCluster:
         database_name: str = "clustering",
     ):
         chroma_client = chromadb.HttpClient(
+            host=os.getenv("CHROMA_HOST", "localhost"),
+            port=int(os.getenv("CHROMA_PORT", "8000")),
             database=database_name,
         )
         self.vectorstore = Chroma(

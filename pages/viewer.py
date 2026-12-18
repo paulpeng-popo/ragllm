@@ -65,7 +65,7 @@ def main():
         st.dataframe(
             df,
             column_config=get_column_config(),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             height=400
         )

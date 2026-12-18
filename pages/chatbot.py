@@ -21,9 +21,9 @@ from fuzzywuzzy import process
 from load_data import get_folders, get_files_recursive
 from streamlit_pdf_viewer import pdf_viewer
 from streamlit_feedback import streamlit_feedback
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 from langchain_core.documents import Document
-from langchain_community.chat_models import ChatOllama
+from langchain_ollama import ChatOllama
 from langchain_core.output_parsers import StrOutputParser
 
 
