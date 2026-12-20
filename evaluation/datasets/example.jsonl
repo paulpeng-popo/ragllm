@@ -1,0 +1,6 @@
+# 範例格式（假資料）。正式題庫 questions.jsonl 含個人資料，不進 git。
+{"id": "ex001", "question": "Obsidian 同步腳本是用什麼方式觸發的？", "kind": "general", "lang": "zh", "gold_sources": ["notes/obsidian-sync.md"], "gold_dates": ["2026-05-02"], "reference_answer": "launchd 每小時執行一次", "slices": [], "origin": "manual"}
+{"id": "ex002", "question": "上次 Netflix 扣款是多少錢？", "kind": "latest", "lang": "zh", "gold_sources": ["<msg-c@example.com>", "<msg-b@example.com>"], "gold_dates": ["2026-12-01", "2026-11-01"], "reference_answer": "以最新一封為準", "slices": ["mail"], "origin": "manual"}
+{"id": "ex003", "question": "我的網路方案之前是什麼、現在是什麼？", "kind": "evolution", "lang": "zh", "gold_sources": ["<msg-z@example.com>", "<msg-y@example.com>", "<msg-x@example.com>"], "gold_dates": ["2026-10-03", "2025-10-01", "2024-09-28"], "reference_answer": "列出三個時間點的方案", "slices": ["mail"], "origin": "manual"}
+{"id": "ex004", "question": "去年十月的電費帳單金額？", "kind": "range", "lang": "zh", "gold_sources": ["<msg-r@example.com>"], "gold_dates": ["2025-10-15"], "reference_answer": "", "slices": ["mail"], "origin": "manual"}
+{"id": "ex005", "question": "我的護照號碼是多少？", "kind": "unanswerable", "lang": "zh", "gold_sources": [], "gold_dates": [], "reference_answer": "", "slices": [], "origin": "manual"}

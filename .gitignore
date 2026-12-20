@@ -6,3 +6,8 @@ chromadb/
 graphData/
 data/
 .env
+# 評估：正式題庫與報表含個人資料，只留在本機
+evaluation/datasets/*.jsonl
+!evaluation/datasets/example.jsonl
+evaluation/reports/
+evaluation/.cache/
