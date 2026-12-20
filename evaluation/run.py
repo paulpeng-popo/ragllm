@@ -20,6 +20,9 @@ def build(name: str, args):
     if name == "naive_dense":
         from .adapters.naive_dense import NaiveDense
         return NaiveDense(args.data_dir, as_is=not args.topk)
+    if name == "ragllm":
+        from .adapters.ragllm_adapter import Ragllm
+        return Ragllm()
     if name == "replay":
         from .adapters.replay import Replay
         return Replay(args.replay)

@@ -11,3 +11,4 @@ evaluation/datasets/*.jsonl
 !evaluation/datasets/example.jsonl
 evaluation/reports/
 evaluation/.cache/
+pgdata/

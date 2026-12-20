@@ -1,0 +1,13 @@
+# 新版只需要 Postgres + pgvector。其他元件（Ollama、API、worker、Streamlit）在 Mac 上原生跑，才用得到 M1 的 GPU。
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ragllm
+      POSTGRES_PASSWORD: ${RAGLLM_DB_PASSWORD:?在 .env 設 RAGLLM_DB_PASSWORD}
+      POSTGRES_DB: ragllm
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    restart: unless-stopped

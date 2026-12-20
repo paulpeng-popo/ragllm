@@ -62,7 +62,12 @@ def strip_quoted(body: str) -> str:
 
 
 def read_mbox(p: Path) -> Iterator[Mail]:
-    for i, msg in enumerate(mailbox.mbox(p)):
+    box = mailbox.mbox(p)
+    try:
+        msgs = list(box)
+    finally:
+        box.close()
+    for i, msg in enumerate(msgs):
         subject = _hdr(msg["subject"])
         try:
             date = email.utils.parsedate_to_datetime(msg["date"]).astimezone(timezone.utc).isoformat()
