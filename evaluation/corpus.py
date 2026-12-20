@@ -4,12 +4,9 @@
 """
 from __future__ import annotations
 
-import email.utils
-import mailbox
 import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from email.header import decode_header, make_header
 from pathlib import Path
 from typing import Iterator
 
@@ -27,7 +24,6 @@ class Doc:
 
 
 _FM_DATE = re.compile(r"^date:\s*['\"]?([0-9]{4}-[0-9]{2}-[0-9]{2})", re.M)
-_SUBJ_PREFIX = re.compile(r"^\s*((re|fw|fwd|回覆|轉寄)\s*[:：]\s*)+", re.I)
 
 
 def _mtime(p: Path) -> str:
@@ -50,49 +46,7 @@ def _read_pdf(p: Path) -> Doc | None:
     return Doc(source=str(p), text=text, title=p.stem, date=_mtime(p))
 
 
-def _hdr(value) -> str:
-    if value is None:
-        return ""
-    try:
-        return str(make_header(decode_header(str(value))))
-    except Exception:
-        return str(value)
-
-
-def _body(msg) -> str:
-    if msg.is_multipart():
-        for part in msg.walk():
-            if part.get_content_type() == "text/plain" and not part.get_filename():
-                payload = part.get_payload(decode=True) or b""
-                return payload.decode(part.get_content_charset() or "utf-8", errors="replace")
-        return ""
-    payload = msg.get_payload(decode=True) or b""
-    return payload.decode(msg.get_content_charset() or "utf-8", errors="replace")
-
-
-def strip_quoted(body: str) -> str:
-    """去掉回信裡引用的舊內容（> 開頭的行、On ... wrote: 之後）。"""
-    lines = []
-    for line in body.splitlines():
-        if re.match(r"^\s*(On .+wrote:|.+於 .+寫道[:：])\s*$", line):
-            break
-        if line.lstrip().startswith(">"):
-            continue
-        lines.append(line)
-    return "\n".join(lines).strip()
-
-
-def read_mbox(p: Path) -> Iterator[Doc]:
-    for i, msg in enumerate(mailbox.mbox(p)):
-        subject = _hdr(msg["subject"])
-        try:
-            date = email.utils.parsedate_to_datetime(msg["date"]).astimezone(timezone.utc).isoformat()
-        except Exception:
-            date = ""
-        mid = (msg["message-id"] or f"{p.name}#{i}").strip()
-        text = f"主旨：{subject}\n寄件者：{_hdr(msg['from'])}\n日期：{date}\n\n{strip_quoted(_body(msg))}"
-        yield Doc(source=mid, text=text, title=subject, date=date,
-                  thread=_SUBJ_PREFIX.sub("", subject).strip().lower(), kind="mail")
+from ragllm.ingest.mail import read_mbox, strip_quoted  # noqa: E402,F401
 
 
 def iter_docs(folder: str | Path) -> Iterator[Doc]:
